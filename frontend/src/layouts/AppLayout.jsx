@@ -1,12 +1,36 @@
-import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
-import tailwindcss from "@tailwindcss/vite";
 
-// https://vite.dev/config/
-export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: "serve",
-  },
-  plugins: [react(), tailwindcss()],
-});
+import { Outlet } from "react-router";
+import Sidebar from "../components/Sidebar";
+import Navbar from "../components/Navbar";
+
+function AppLayout() {
+  return (
+    <div className="min-h-screen bg-slate-50 md:flex">
+      <Sidebar />
+
+      <div className="min-w-0 flex-1 flex flex-col">
+        <Navbar />
+
+        <main className="flex-1 p-5 md:p-8">
+          <Outlet />
+        </main>
+
+        <footer className="border-t border-slate-200 bg-white px-5 py-5 text-center">
+          <p className="text-sm text-slate-500">
+            Submitted By
+          </p>
+
+          <p className="mt-1 font-semibold text-slate-800">
+            Aarohi Gupta
+          </p>
+
+          <p className="text-sm text-slate-500">
+            Roll No: 2500320100009
+          </p>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+export default AppLayout;

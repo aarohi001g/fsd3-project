@@ -1,13 +1,11 @@
 import { Link } from "react-router";
 import { Pencil, Trash2 } from "lucide-react";
-
 function StudentTable({ students, onDelete }) {
   if (students.length === 0) {
     return (
       <div className="py-12 text-center text-slate-500">No students found.</div>
     );
   }
-
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
@@ -20,24 +18,19 @@ function StudentTable({ students, onDelete }) {
             <th className="px-5 py-4">Actions</th>
           </tr>
         </thead>
-
         <tbody className="divide-y divide-slate-100">
           {students.map((student) => (
             <tr key={student._id} className="hover:bg-slate-50">
               <td className="px-5 py-4 font-medium text-slate-800">
                 {student.name}
               </td>
-
               <td className="px-5 py-4 text-slate-600">{student.email}</td>
-
               <td className="px-5 py-4 text-slate-600">{student.rollNumber}</td>
-
               <td className="px-5 py-4">
                 <span className="rounded-full bg-blue-50 px-3 py-1 text-blue-700">
                   {student.branch}
                 </span>
               </td>
-
               <td className="px-5 py-4">
                 <div className="flex gap-3">
                   <Link
@@ -47,7 +40,6 @@ function StudentTable({ students, onDelete }) {
                   >
                     <Pencil size={18} />
                   </Link>
-
                   <button
                     onClick={() => onDelete(student._id)}
                     className="text-red-500 hover:text-red-700"
@@ -64,5 +56,4 @@ function StudentTable({ students, onDelete }) {
     </div>
   );
 }
-
 export default StudentTable;

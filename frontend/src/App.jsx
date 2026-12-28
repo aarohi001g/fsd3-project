@@ -7,7 +7,7 @@ import AppLayout from "./layouts/AppLayout";
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Students = lazy(() => import("./pages/Students"));
 const AddStudent = lazy(() => import("./pages/AddStudent"));
-const EditStudent = lazy(() => import("./pages/EditStudent"));
+const EditStudent = lazy(() => import("./pages/EditStudents"));
 
 function PageLoader() {
   return (
